@@ -1,0 +1,16 @@
+{
+  "servers": {
+    "project-metadata": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "tsx",
+        "${workspaceFolder}/mcp-server/index.ts"
+      ]
+    },
+
+    "github": {
+      "url": "https://api.githubcopilot.com/mcp/"
+    }
+  }
+}
