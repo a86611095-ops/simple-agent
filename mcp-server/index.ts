@@ -21,9 +21,37 @@ export function handleHealthRequest(
   res.end(JSON.stringify({ error: "Not found" }));
 }
 
+export function handleVersionRequest(
+  req: { method?: string; url?: string },
+  res: {
+    writeHead: (statusCode: number, headers?: Record<string, string>) => void;
+    end: (body?: string) => void;
+  },
+): void {
+  if (req.method === "GET" && req.url === "/version") {
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({ version: "1.0.0" }));
+    return;
+  }
+
+  res.writeHead(404, { "Content-Type": "application/json" });
+  res.end(JSON.stringify({ error: "Not found" }));
+}
+
 export function createHealthServer(port = Number(process.env.PORT ?? 3000)) {
   return http.createServer((req, res) => {
-    handleHealthRequest(req, res);
+    if (req.method === "GET" && req.url === "/health") {
+      handleHealthRequest(req, res);
+      return;
+    }
+
+    if (req.method === "GET" && req.url === "/version") {
+      handleVersionRequest(req, res);
+      return;
+    }
+
+    res.writeHead(404, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({ error: "Not found" }));
   }).listen(port, () => {
     console.log(`Health server listening on port ${port}`);
   });
